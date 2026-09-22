@@ -1,41 +1,163 @@
 {
   "expo": {
-    "name": "my-expo-app",
-    "slug": "my-expo-app",
+    "name": "Yalla",
+    "slug": "yalla",
     "version": "1.0.0",
-
+    "scheme": "yalla",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "jsEngine": "hermes",
+    "ios": {
+      "jsEngine": "jsc",
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yalla.app",
+      "buildNumber": "1.0.0",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to allow you to take photos and videos.",
+        "NSPhotoLibraryUsageDescription": "This app uses the photo library to allow you to select photos and videos.",
+        "NSPhotoLibraryAddUsageDescription": "This app uses the photo library to allow you to save photos and videos.",
+        "NSMicrophoneUsageDescription": "This app uses the microphone to allow you to record audio.",
+        "UIBackgroundModes": ["audio", "fetch", "remote-notification"]
+      }
+    },
+    "splash": {
+      "image": "./assets/logo.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "extra": {
+      "apiBaseUrl": "https://api.yalla.com/api",
+      "versionCheckPath": "/app/version",
+      "environment": "production",
+      "appDomain": "yalla.com",
+      "protocol": "https",
+      "router": {},
+      "eas": {
+        "projectId": "4f6f1bd2-57d0-49fb-8718-b88d24995fe3"
+      }
+    },
+    "android": {
+      "package": "com.yalla.app",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "category": ["BROWSABLE", "DEFAULT"],
+          "data": [
+            {
+              "scheme": "https",
+              "host": "yalla.com",
+              "pathPrefix": "/invite"
+            }
+          ]
+        }
+      ],
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize",
+      "permissions": ["android.permission.RECORD_AUDIO"]
+    },
     "web": {
       "favicon": "./assets/favicon.png"
     },
-
-    "experiments": {
-      "tsconfigPaths": true
-    },
-
     "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-notifications",
+      "expo-system-ui",
+      "expo-location",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow Yalla to access your photos so you can submit work and update your profile picture."
+        }
+      ],
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      [
+        "expo-font",
+        {
+          "android": {
+            "fonts": [
+              {
+                "fontFamily": "Cairo",
+                "fontDefinitions": [
+                  {
+                    "path": "./assets/static/Cairo-ExtraLight.ttf",
+                    "weight": 200
+                  },
+                  {
+                    "path": "./assets/static/Cairo-Light.ttf",
+                    "weight": 300
+                  },
+                  {
+                    "path": "./assets/static/Cairo-Regular.ttf",
+                    "weight": 400
+                  },
+                  {
+                    "path": "./assets/static/Cairo-Medium.ttf",
+                    "weight": 500
+                  },
+                  {
+                    "path": "./assets/static/Cairo-SemiBold.ttf",
+                    "weight": 600
+                  },
+                  {
+                    "path": "./assets/static/Cairo-Bold.ttf",
+                    "weight": 700
+                  },
+                  {
+                    "path": "./assets/static/Cairo-ExtraBold.ttf",
+                    "weight": 800
+                  },
+                  {
+                    "path": "./assets/static/Cairo-Black.ttf",
+                    "weight": 900
+                  }
+                ]
+              }
+            ]
+          },
+          "ios": {
+            "fonts": [
+              "./assets/static/Cairo-Thin.ttf",
+              "./assets/static/Cairo-ExtraLight.ttf",
+              "./assets/static/Cairo-Light.ttf",
+              "./assets/static/Cairo-Regular.ttf",
+              "./assets/static/Cairo-Medium.ttf",
+              "./assets/static/Cairo-SemiBold.ttf",
+              "./assets/static/Cairo-Bold.ttf",
+              "./assets/static/Cairo-ExtraBold.ttf"
+            ]
+          }
+        }
+      ],
+      "expo-sharing",
       [
         "expo-splash-screen",
         {
-          "image": "./assets/splash.png",
-          "backgroundColor": "#ffffff"
+          "image": "./assets/logo.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#FFFFFF",
+          "imageWidth": 200,
+          "imageHeight": 200
         }
       ]
     ],
-
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-
-    "userInterfaceStyle": "light",
-
-    "assetBundlePatterns": ["**/*"],
-    "ios": {
-      "supportsTablet": true
+    "experiments": {
+      "typedRoutes": true
     },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      }
-    }
+    "owner": "nabrahq-mobile"
   }
 }
