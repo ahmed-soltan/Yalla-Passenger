@@ -1,5 +1,5 @@
-import { SignInPage } from "@/screens/sign-in/sign-in-page";
+import { Redirect } from 'expo-router';
 
 export default function SignInRoute() {
-  return <SignInPage />;
+  return <Redirect href={'/(auth)/phone?mode=login' as never} />;
 }

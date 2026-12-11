@@ -1,36 +1,39 @@
 {
   "expo": {
-    "name": "Yalla",
+    "name": "Yalla Development",
     "slug": "yalla",
-    "version": "1.0.0",
+    "version": "1.2.3",
     "scheme": "yalla",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
     "jsEngine": "hermes",
     "ios": {
       "jsEngine": "jsc",
       "supportsTablet": true,
-      "bundleIdentifier": "com.yalla.app",
-      "buildNumber": "1.0.0",
+      "bundleIdentifier": "com.yalla.dev",
+      "buildNumber": "1.2.3",
       "infoPlist": {
-        "NSCameraUsageDescription": "This app uses the camera to allow you to take photos and videos.",
-        "NSPhotoLibraryUsageDescription": "This app uses the photo library to allow you to select photos and videos.",
-        "NSPhotoLibraryAddUsageDescription": "This app uses the photo library to allow you to save photos and videos.",
-        "NSMicrophoneUsageDescription": "This app uses the microphone to allow you to record audio.",
-        "UIBackgroundModes": ["audio", "fetch", "remote-notification"]
+        "NSCameraUsageDescription": "يستخدم تطبيق يلا الكاميرا لالتقاط الصور ومقاطع الفيديو.",
+        "NSPhotoLibraryUsageDescription": "يستخدم تطبيق يلا مكتبة الصور لاختيار الصور ومقاطع الفيديو.",
+        "NSPhotoLibraryAddUsageDescription": "يستخدم تطبيق يلا مكتبة الصور لحفظ الصور ومقاطع الفيديو.",
+        "NSMicrophoneUsageDescription": "يستخدم تطبيق يلا الميكروفون لتسجيل الصوت.",
+        "UIBackgroundModes": ["audio", "fetch", "remote-notification", "location"]
       }
     },
     "splash": {
       "image": "./assets/logo.png",
-      "resizeMode": "contain",
+      "contentFit": "contain",
       "backgroundColor": "#FFFFFF"
     },
     "extra": {
-      "apiBaseUrl": "https://api.yalla.com/api",
+      "apiBaseUrl": "https://api.yalla.lt/api",
+      "orderHubUrl": "https://api.yalla.lt/orderHub",
+      "chatHubUrl": "https://api.yalla.lt/chatHub",
+      "trackingHubUrl": "https://api.yalla.lt/orders/{orderId}/trackingHub",
       "versionCheckPath": "/app/version",
-      "environment": "production",
-      "appDomain": "yalla.com",
+      "environment": "development",
+      "appDomain": "yalla.lt",
       "protocol": "https",
       "router": {},
       "eas": {
@@ -38,13 +41,11 @@
       }
     },
     "android": {
-      "package": "com.yalla.app",
+      "package": "com.yalla.dev",
       "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#E8754F",
+        "foregroundImage": "./assets/adaptive-icon.png"
       },
       "intentFilters": [
         {
@@ -60,6 +61,7 @@
           ]
         }
       ],
+
       "predictiveBackGestureEnabled": false,
       "softwareKeyboardLayoutMode": "resize",
       "permissions": ["android.permission.RECORD_AUDIO"]
@@ -76,7 +78,14 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Allow Yalla to access your photos so you can submit work and update your profile picture."
+          "photosPermission": "اسمح لتطبيق يلا بالوصول إلى صورك لإرفاقها بطلباتك وتحديث صورة ملفك الشخصي."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "اسمح لتطبيق يلا بالوصول إلى موقعك لإتمام طلباتك وتحديث صورة ملفك الشخصي.",
+          "locationWhenInUsePermission": "اسمح لتطبيق يلا بالوصول إلى موقعك لإتمام طلباتك وتحديث صورة ملفك الشخصي."
         }
       ],
       [
@@ -148,12 +157,13 @@
         "expo-splash-screen",
         {
           "image": "./assets/logo.png",
-          "resizeMode": "contain",
+          "contentFit": "contain",
           "backgroundColor": "#FFFFFF",
           "imageWidth": 200,
           "imageHeight": 200
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ],
     "experiments": {
       "typedRoutes": true

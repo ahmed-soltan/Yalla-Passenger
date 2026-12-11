@@ -30,7 +30,11 @@ export const secureStorage = {
 };
 
 export const storageKeys = {
-  sessionId: 'nabra.auth.sessionId',
-  verificationId: 'nabra.auth.verificationId',
-  pushToken: 'nabra.notifications.pushToken'
+  accessToken: 'yalla.auth.accessToken',
+  refreshToken: 'yalla.auth.refreshToken',
+  requiresProfileCompletion: 'yalla.auth.requiresProfileCompletion',
+  deviceId: 'yalla.auth.deviceId',
+  verificationId: 'yalla.auth.verificationId',
+  onboardingComplete: 'yalla.auth.onboardingComplete',
+  pushToken: 'yalla.notifications.pushToken',
 } as const;

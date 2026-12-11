@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "404030485282",
+    "project_id": "yalla-d8bb4",
+    "storage_bucket": "yalla-d8bb4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:404030485282:android:0b4b10808e1b9a47fd2b7b",
+        "android_client_info": {
+          "package_name": "com.yalla.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhdSgrbFJDnQKmnu8fzAHcoVflJH--XTk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:404030485282:android:ffdf47a65a47801cfd2b7b",
+        "android_client_info": {
+          "package_name": "com.yalla.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDhdSgrbFJDnQKmnu8fzAHcoVflJH--XTk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

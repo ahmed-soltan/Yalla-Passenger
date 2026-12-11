@@ -9,16 +9,26 @@ import Constants from 'expo-constants';
  */
 type Extra = {
   apiBaseUrl?: string;
+  orderHubUrl?: string;
+  trackingHubUrl?: string;
+  chatHubUrl?: string;
+  rideHubUrl?: string;
   versionCheckPath?: string;
   environment?: 'development' | 'staging' | 'production';
 };
 
 const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
+const apiBaseUrl = extra.apiBaseUrl ?? 'https://api.yalla.lt/api';
 
 export const env = {
-  apiBaseUrl: extra.apiBaseUrl ?? 'https://api.nabrahq.com/api/student',
+  apiBaseUrl,
+  orderHubUrl:
+    extra.orderHubUrl ?? extra.rideHubUrl ?? apiBaseUrl.replace(/\/api\/?$/, '') + '/orderHub',
+  trackingHubUrl:
+    extra.trackingHubUrl ?? `${apiBaseUrl.replace(/\/+$/, '')}/orders/{orderId}/trackingHub`,
+  chatHubUrl: extra.chatHubUrl ?? apiBaseUrl.replace(/\/api\/?$/, '') + '/chatHub',
   versionCheckPath: extra.versionCheckPath ?? '/app/version',
   environment: extra.environment ?? (__DEV__ ? 'development' : 'production'),
-  appDomain: Constants.expoConfig?.extra?.appDomain ?? 'students.nabrahq.com',
+  appDomain: Constants.expoConfig?.extra?.appDomain ?? 'yalla.lt',
   protocol: Constants.expoConfig?.extra?.protocol ?? 'https',
 } as const;

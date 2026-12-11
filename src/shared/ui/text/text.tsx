@@ -21,7 +21,7 @@ export function Text({ variant = "body", className, ...props }: TextProps) {
   return (
     <RNText
       className={cn(VARIANT_CLASSES[variant], className)}
-      style={{ fontFamily: "Cairo" }}
+      style={{ fontFamily: "Cairo", fontSize: 12, lineHeight: 24 }}
       {...props}
     />
   );

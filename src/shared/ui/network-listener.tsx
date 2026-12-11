@@ -57,8 +57,8 @@ export function NetworkStatusListener() {
   };
 
   return (
-    <View className="bg-background/95 absolute inset-0 z-50 items-center justify-center px-8">
-      <View className="border-border bg-card w-full max-w-[300px] items-center gap-4 rounded-3xl border px-6 py-8 shadow-sm shadow-black/5">
+    <View className="absolute inset-0 z-50 items-center justify-center bg-background/95 px-8">
+      <View className="w-full max-w-[300px] items-center gap-4 rounded-3xl border border-border bg-card px-6 py-8 shadow-sm shadow-black/5">
         <View className="h-16 w-16 items-center justify-center">
           <Animated.View
             style={{
@@ -72,17 +72,17 @@ export function NetworkStatusListener() {
             }}
           />
 
-          <View className="bg-primary/10 h-14 w-14 items-center justify-center rounded-full">
+          <View className="h-14 w-14 items-center justify-center rounded-full bg-primary/10">
             <WifiOff size={24} color="#2563EB" />
           </View>
         </View>
 
         <View className="gap-1.5">
-          <Text className="font-cairo-bold text-foreground text-center text-base">
+          <Text className="text-center font-cairo-bold text-base text-foreground">
             لا يوجد اتصال بالإنترنت
           </Text>
 
-          <Text className="text-muted-foreground max-w-[240px] text-center text-xs leading-6">
+          <Text className="max-w-[240px] text-center text-xs leading-6 text-muted-foreground">
             تحقق من اتصالك بالإنترنت، وسنعاود المحاولة تلقائيًا فور عودته.
           </Text>
         </View>
@@ -90,14 +90,14 @@ export function NetworkStatusListener() {
         <Pressable
           onPress={handleRetry}
           disabled={isChecking}
-          className="bg-primary mt-1 flex-row items-center gap-2 rounded-2xl px-5 py-3 active:opacity-70">
+          className="mt-1 flex-row-reverse items-center gap-2 rounded-2xl bg-primary px-5 py-3 active:opacity-70">
           {isChecking ? (
             <ActivityIndicator size="small" color="#FFFFFF" />
           ) : (
             <RotateCw size={14} color="#FFFFFF" />
           )}
 
-          <Text className="font-cairo-bold text-primary-foreground text-xs">
+          <Text className="font-cairo-bold text-xs text-primary-foreground">
             {isChecking ? 'جارٍ التحقق...' : 'إعادة المحاولة'}
           </Text>
         </Pressable>
