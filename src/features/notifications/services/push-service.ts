@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking, Platform } from 'react-native';
 import * as Device from 'expo-device';
+import { AndroidImportance } from 'expo-notifications';
 import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 
@@ -42,17 +43,17 @@ export async function setupChannels() {
   const common = { lightColor: '#E8754F', vibrationPattern: [0, 250, 250, 250] };
   await Notifications.setNotificationChannelAsync('orders', {
     name: 'تحديثات الطلبات',
-    importance: Notifications.AndroidImportance.HIGH,
+    importance: AndroidImportance.HIGH,
     ...common,
   });
   await Notifications.setNotificationChannelAsync('chat', {
     name: 'رسائل الكابتن',
-    importance: Notifications.AndroidImportance.HIGH,
+    importance: AndroidImportance.HIGH,
     ...common,
   });
   await Notifications.setNotificationChannelAsync('promos', {
     name: 'العروض',
-    importance: Notifications.AndroidImportance.DEFAULT,
+    importance: AndroidImportance.DEFAULT,
   });
 }
 

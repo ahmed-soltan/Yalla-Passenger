@@ -7,9 +7,7 @@
     "orientation": "portrait",
     "icon": "./assets/logo.png",
     "userInterfaceStyle": "light",
-    "jsEngine": "hermes",
     "ios": {
-      "jsEngine": "jsc",
       "supportsTablet": true,
       "bundleIdentifier": "com.yalla.dev",
       "buildNumber": "1.2.3",
@@ -20,11 +18,6 @@
         "NSMicrophoneUsageDescription": "يستخدم تطبيق يلا الميكروفون لتسجيل الصوت.",
         "UIBackgroundModes": ["audio", "fetch", "remote-notification", "location"]
       }
-    },
-    "splash": {
-      "image": "./assets/logo.png",
-      "contentFit": "contain",
-      "backgroundColor": "#FFFFFF"
     },
     "extra": {
       "apiBaseUrl": "https://api.yalla.lt/api",
@@ -71,6 +64,7 @@
     },
     "plugins": [
       "expo-router",
+      "expo-image",
       "expo-secure-store",
       "expo-notifications",
       "expo-system-ui",
@@ -153,6 +147,7 @@
         }
       ],
       "expo-sharing",
+      "expo-status-bar",
       [
         "expo-splash-screen",
         {

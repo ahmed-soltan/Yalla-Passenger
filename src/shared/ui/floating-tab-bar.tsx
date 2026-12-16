@@ -1,11 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, View } from 'react-native';
+import type { ComponentProps } from 'react';
+import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/shared/ui/text';
 import { type IconName } from '@/features/home/constants/home-data';
 import { BRAND } from '@/shared/config/theme';
-import { BottomTabBarProps } from 'expo-router/build/react-navigation/bottom-tabs';
+
+type FloatingTabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
 
 const ICONS: Record<string, [IconName, IconName]> = {
   home: ['home-outline', 'home'],
@@ -14,7 +17,12 @@ const ICONS: Record<string, [IconName, IconName]> = {
   account: ['person-outline', 'person'],
 };
 
-export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
+export function FloatingTabBar({
+  state,
+  descriptors,
+  emitter,
+  navigateToTab,
+}: FloatingTabBarProps) {
   const insets = useSafeAreaInsets();
 
   return (
@@ -34,8 +42,8 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
           elevation: 10,
         }}>
         {state.routes.map((route, index) => {
-            const { options } = descriptors[route.key];
-            
+          const { options } = descriptors[route.key];
+
           if (!(route.name in ICONS)) return null;
           const focused = state.index === index;
           const label = options.title ?? route.name;
@@ -43,12 +51,12 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
           const color = focused ? BRAND.primary : BRAND.muted;
 
           const onPress = () => {
-            const event = navigation.emit({
+            const event = emitter.emit({
               type: 'tabPress',
               target: route.key,
               canPreventDefault: true,
             });
-            if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
+            if (!focused && !event.defaultPrevented) navigateToTab(route.key);
           };
 
           return (
@@ -58,13 +66,13 @@ export function FloatingTabBar({ state, descriptors, navigation }: BottomTabBarP
               accessibilityLabel={label}
               accessibilityState={{ selected: focused }}
               onPress={onPress}
-              onLongPress={() => navigation.emit({ type: 'tabLongPress', target: route.key })}
+              onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
               className="h-12 flex-1 items-center justify-center rounded-[20px] active:opacity-70"
               style={{ backgroundColor: focused ? BRAND.primarySoft : 'transparent' }}>
               <Ionicons name={focused ? on : off} size={22} color={color} />
               <Text
                 className={focused ? 'text-[11px] font-bold' : 'text-[11px] font-semibold'}
-                style={{ color, fontFamily: "Cairo" }}>
+                style={{ color, fontFamily: 'Cairo' }}>
                 {label}
               </Text>
             </Pressable>
